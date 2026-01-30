@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion World - Categories</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fff;
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: #fff;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        .nav-links a.active {
+            background: #e07b67;
+            color: #fff;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-icons i {
+            color: #333;
+            cursor: pointer;
+        }
+
+        .nav-icons a {
+            color: #333;
+            text-decoration: none;
+        }
+
+        .login-btn {
+            background: #333;
+            color: #fff;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            gap: 30px;
+            padding: 30px 40px;
+        }
+
+        .filter-tabs a {
+            text-decoration: none;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .filter-tabs a.active {
+            color: #e07b67;
+        }
+
+        .filter-tabs a:hover {
+            color: #e07b67;
+        }
+
+        /* Main Content Layout */
+        .main-content {
+            display: flex;
+            padding: 0 40px 50px;
+            gap: 40px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 120px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-section {
+            margin-bottom: 30px;
+        }
+
+        .sidebar-section h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e07b67;
+        }
+
+        .sidebar-section ul {
+            list-style: none;
+        }
+
+        .sidebar-section li {
+            margin-bottom: 12px;
+        }
+
+        .sidebar-section a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .sidebar-section a:hover,
+        .sidebar-section a.active {
+            color: #e07b67;
+        }
+
+        /* Size Buttons */
+        .size-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .size-btn {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: #fff;
+            cursor: pointer;
+            font-size: 14px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .size-btn:hover {
+            border-color: #e07b67;
+            color: #e07b67;
+        }
+
+        /* Products Grid */
+        .products-container {
+            flex: 1;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            border: 3px solid #e07b67;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .product-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .product-info p {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .product-price {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Back Button */
+        .back-btn-container {
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .back-btn {
+            background: #e07b67;
+            color: #fff;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: #d06a56;
+        }
+
+        /* Footer */
+        .footer {
+            background: #333;
+            color: #fff;
+            padding: 50px 40px 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-brand h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+        }
+
+        .footer-brand p {
+            font-size: 12px;
+            color: #aaa;
+            max-width: 200px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-icons a {
+            width: 30px;
+            height: 30px;
+            background: #555;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .footer-links h4 {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">Fashion World</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="categories.html" class="active">Categories</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="contact.html">contact</a></li>
+        </ul>
+        <div class="nav-right">
+            <div class="nav-icons">
+                <a href="cart.html"><i class="fas fa-shopping-cart"></i></a>
+                <a href="profile.html"><i class="fas fa-user"></i></a>
+            </div>
+            <a href="login.html"><button class="login-btn">Login</button></a>
+        </div>
+    </nav>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+        <a href="#" class="active">All/</a>
+        <a href="#">Modern/</a>
+        <a href="#">Traditional/</a>
+        <a href="#">Casual/</a>
+        <a href="#">Formals</a>
+    </div>
+
+    <!-- Main Content with Sidebar -->
+    <div class="main-content">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>categories</h3>
+                <ul>
+                    <li><a href="categories.html" class="active">All</a></li>
+                    <li><a href="men.html">Men</a></li>
+                    <li><a href="women.html">Women</a></li>
+                    <li><a href="kids.html">Kids</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Size</h3>
+                <div class="size-grid">
+                    <button class="size-btn">S</button>
+                    <button class="size-btn">L</button>
+                    <button class="size-btn">M</button>
+                    <button class="size-btn">XL</button>
+                    <button class="size-btn">XXL</button>
+                    <button class="size-btn">XXXL</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Products Grid -->
+        <div class="products-container">
+            <div class="products-grid">
+                <!-- Row 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400" alt="T-Shirt & jean">
+                    </div>
+                    <div class="product-details">
+                        <div class="product-info">
+                            <h4>T-Shirt & jean</h4>
+                            <p>Casual wear</p>
+                        </div>
+                        <span class="product-price">$800</span>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400" alt="Saree">
+                    </div>
+                    <div class="product-details">
+                        <div class="product-info">
+                            <h4>Saree</h4>
+                            <p>Traditional wear</p>
+                        </div>
+                        <span class="product-price">$2000</span>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400" alt="T-Shirt & jean">
+                    </div>
+                    <div class="product-details">
+                        <div class="product-info">
+                            <h4>T-Shirt & jean</h4>
+                            <p>Casual wear</p>
+                        </div>
+                        <span class="product-price">$800</span>
+                    </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400" alt="Kurti">
+                    </div>
+                    <div class="product-details">
+                        <div class="product-info">
+                            <h4>Kurti</h4>
+                            <p>Festival Wear</p>
+                        </div>
+                        <span class="product-price">$ 500</span>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400" alt="Kurti">
+                    </div>
+                    <div class="product-details">
+                        <div class="product-info">
+                            <h4>Kurti</h4>
+                            <p>Festival Wear</p>
+                        </div>
+                        <span class="product-price">$ 500</span>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400" alt="Saree">
+                    </div>
+                    <div class="product-details">
+                        <div class="product-info">
+                            <h4>Saree</h4>
+                            <p>Traditional wear</p>
+                        </div>
+                        <span class="product-price">$2000</span>
+                    </div>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" alt="Shoot">
+                    </div>
+                    <div class="product-details">
+                        <div class="product-info">
+                            <h4>Shoot</h4>
+                            <p>Formal wear</p>
+                        </div>
+                        <span class="product-price">$1000</span>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400" alt="T-Shirt & jean">
+                    </div>
+                    <div class="product-details">
+                        <div class="product-info">
+                            <h4>T-Shirt & jean</h4>
+                            <p>Casual wear</p>
+                        </div>
+                        <span class="product-price">$800</span>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400" alt="T-Shirt & jean">
+                    </div>
+                    <div class="product-details">
+                        <div class="product-info">
+                            <h4>T-Shirt & jean</h4>
+                            <p>Casual wear</p>
+                        </div>
+                        <span class="product-price">$800</span>
+                    </div>
+                </div>
+
+                <!-- Row 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400" alt="T-Shirt & jean">
+                    </div>
+                    <div class="product-details">
+                        <div class="product-info">
+                            <h4>T-Shirt & jean</h4>
+                            <p>Casual wear</p>
+                        </div>
+                        <span class="product-price">$800</span>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400" alt="T-Shirt & jean">
+                    </div>
+                    <div class="product-details">
+                        <div class="product-info">
+                            <h4>T-Shirt & jean</h4>
+                            <p>Casual wear</p>
+                        </div>
+                        <span class="product-price">$800</span>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400" alt="T-Shirt & jean">
+                    </div>
+                    <div class="product-details">
+                        <div class="product-info">
+                            <h4>T-Shirt & jean</h4>
+                            <p>Casual wear</p>
+                        </div>
+                        <span class="product-price">$800</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="back-btn-container">
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>LUXE.</h3>
+                <p>Premium fashion for the modern connoisseur. Elevate your style with our curated collections.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#">Women</a></li>
+                    <li><a href="#">Men</a></li>
+                    <li><a href="#">Accessories</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Sale</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Help</h4>
+                <ul>
+                    <li><a href="#">Customer Service</a></li>
+                    <li><a href="#">My Account</a></li>
+                    <li><a href="#">Find a Store</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Corporate Responsibility</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
